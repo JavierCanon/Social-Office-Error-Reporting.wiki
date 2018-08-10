@@ -145,3 +145,5 @@ private static DialogResult ShowThreadExceptionDialog(string title, Exception e)
     return MessageBox.Show(errorMsg, title, MessageBoxButtons.AbortRetryIgnore,
         MessageBoxIcon.Stop);
 }
+
+[Application.SetUnhandledExceptionMode](https://msdn.microsoft.com/en-us/library/ms157905(v=vs.110).aspx)
