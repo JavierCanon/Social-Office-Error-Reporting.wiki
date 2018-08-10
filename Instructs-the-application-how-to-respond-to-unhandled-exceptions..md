@@ -14,31 +14,39 @@ This example assumes that you have defined two Button controls, button1 and butt
 Thread newThread = null;
 
 // Starts the application. 
+
 [SecurityPermission(SecurityAction.Demand, Flags = SecurityPermissionFlag.ControlAppDomain)]
 public static void Main(string[] args)
 {
     // Add the event handler for handling UI thread exceptions to the event.
+
     Application.ThreadException += new ThreadExceptionEventHandler(ErrorHandlerForm.Form1_UIThreadException);
 
     // Set the unhandled exception mode to force all Windows Forms errors to go through
+
     // our handler.
+
     Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
 
     // Add the event handler for handling non-UI thread exceptions to the event. 
+
     AppDomain.CurrentDomain.UnhandledException +=
         new UnhandledExceptionEventHandler(CurrentDomain_UnhandledException);
 
     // Runs the application.
+
     Application.Run(new ErrorHandlerForm());
 }
 
 // Programs the button to throw an exception when clicked.
+
 private void button1_Click(object sender, System.EventArgs e)
 {
     throw new ArgumentException("The parameter was invalid");
 }
 
 // Start a new thread, separate from Windows Forms, that will throw an exception.
+
 private void button2_Click(object sender, System.EventArgs e)
 {
     ThreadStart newThreadStart = new ThreadStart(newThread_Execute);
@@ -47,13 +55,16 @@ private void button2_Click(object sender, System.EventArgs e)
 }
 
 // The thread we start up to demonstrate non-UI exception handling. 
+
 void newThread_Execute()
 {
     throw new Exception("The method or operation is not implemented.");
 }
 
 // Handle the UI exceptions by showing a dialog box, and asking the user whether
+
 // or not they wish to abort execution.
+
 private static void Form1_UIThreadException(object sender, ThreadExceptionEventArgs t)
 {
     DialogResult result = DialogResult.Cancel;
@@ -75,14 +86,19 @@ private static void Form1_UIThreadException(object sender, ThreadExceptionEventA
     }
 
     // Exits the program when the user clicks Abort.
+
     if (result == DialogResult.Abort)
         Application.Exit();
 }
 
 // Handle the UI exceptions by showing a dialog box, and asking the user whether
+
 // or not they wish to abort execution.
+
 // NOTE: This exception cannot be kept from terminating the application - it can only 
+
 // log the event, and inform the user about it. 
+
 private static void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)
 {
     try
@@ -92,12 +108,14 @@ private static void CurrentDomain_UnhandledException(object sender, UnhandledExc
             "with the following information:\n\n";
 
         // Since we can't prevent the app from terminating, log this to the event log.
+
         if (!EventLog.SourceExists("ThreadException"))
         {
             EventLog.CreateEventSource("ThreadException", "Application");
         }
 
         // Create an EventLog instance and assign its source.
+
         EventLog myLog = new EventLog();
         myLog.Source = "ThreadException";
         myLog.WriteEntry(errorMsg + ex.Message + "\n\nStack Trace:\n" + ex.StackTrace);
@@ -118,6 +136,7 @@ private static void CurrentDomain_UnhandledException(object sender, UnhandledExc
 }
 
 // Creates the error message and displays it.
+
 private static DialogResult ShowThreadExceptionDialog(string title, Exception e)
 {
     string errorMsg = "An application error occurred. Please contact the adminstrator " +
